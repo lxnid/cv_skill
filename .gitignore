@@ -1,6 +1,6 @@
 # Local environment & private career data
 .env
-private/
+/private/
 cv-tailor/data/private/*
 !cv-tailor/data/private/.gitkeep
 

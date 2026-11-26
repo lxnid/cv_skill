@@ -183,6 +183,8 @@ class TestPackaging(unittest.TestCase):
             skill_copy = tmp / "cv-tailor"
             shutil.copytree(REPO_ROOT / "cv-tailor", skill_copy)
             secret_file = skill_copy / "data" / "private" / "profile.yaml"
+            secret_file.parent.mkdir(parents=True, exist_ok=True)
+            (secret_file.parent / ".gitkeep").touch()
             secret_file.write_text("name: Secret Person\n", encoding="utf-8")
 
             out_dir = tmp / "dist"
