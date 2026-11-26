@@ -49,7 +49,7 @@ When `compile_cv.py` reports a page count above `--max-pages` or `Overfull \hbox
 5. `tectonic`
 
 ### Environment Matrix
-- **Local macOS / Linux / Claude Code:** Install Tectonic (`brew install tectonic`) or TeX Live (`texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`). `compile_cv.py` also runs `pdftotext` (from `poppler-utils`) when installed to verify the PDF text layer contains the candidate's name, email, and section headings.
+- **Local macOS / Linux / Claude Code:** Install Tectonic (`brew install tectonic`) or TeX Live (`texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`, `lmodern`). On Debian/Ubuntu, `lmodern` is a separate package; without it `pdflatex` fails with `lmodern.sty not found`. `compile_cv.py` also runs `pdftotext` (from `poppler-utils`) when installed to verify the PDF text layer contains the candidate's name, email, and section headings.
 - **Cloud Sandboxes (Claude.ai / Mobile):** TeX is typically not pre-installed. `compile_cv.py` returns exit code `2` (`compiler_unavailable`).
   - If outbound network access allows it, install Tectonic:
     ```bash
