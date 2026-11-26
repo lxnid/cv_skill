@@ -1,0 +1,41 @@
+- id: ach-aws-sap
+  type: certification
+  title: AWS Certified Solutions Architect -- Professional
+  issuer: Amazon Web Services
+  date: "2024-03"
+  url: https://aws.amazon.com/verification/example-sap
+  text: "Multi-account security, high-availability VPC design, and cost optimization."
+  tags: [aws, cloud, backend]
+
+- id: ach-cka
+  type: certification
+  title: Certified Kubernetes Administrator (CKA)
+  issuer: Cloud Native Computing Foundation
+  date: "2023-06"
+  url: https://training.linuxfoundation.org/certification/verify/example-cka
+  text: "Cluster administration, networking, scheduling, and troubleshooting."
+  tags: [kubernetes, platform, cloud]
+
+- id: ach-kubecon-talk
+  type: publication
+  title: "Tail-Sampling at 25K Spans/s Without Breaking Memory Budgets"
+  issuer: CloudNativeCon Regional Lightning Talk
+  date: "2024-10"
+  text: "Presented open-source TraceWeaver architecture and Go memory profiling lessons."
+  tags: [go, observability, opentelemetry]
+
+- id: ach-hackathon
+  type: award
+  title: 1st Place -- NovaLedger Internal Reliability Hackathon
+  issuer: NovaLedger Financial
+  date: "2023-11"
+  text: "Built automated chaos-fault injector for Kafka consumer rebalance testing."
+  tags: [kafka, reliability, go]
+
+- id: ach-patent
+  type: other
+  title: Defensive Publication -- Adaptive Partitioned Ledger Compaction
+  issuer: NovaLedger Engineering Blog
+  date: "2024-07"
+  text: "Documented zero-lock partition rotation pattern for high-write PostgreSQL tables."
+  tags: [postgresql, architecture]

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no private data is tracked in git
+        run: |
+          tracked=$(git ls-files cv-tailor/data/private | grep -v '^cv-tailor/data/private/\.gitkeep$' || true)
+          if [ -n "$tracked" ]; then
+            echo "ERROR: Private files are tracked in git:"
+            echo "$tracked"
+            exit 1
+          fi
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install pyyaml
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate sample career library
+        run: |
+          python3 cv-tailor/scripts/cvlib.py info
+          python3 cv-tailor/scripts/cvlib.py validate
+
+      - name: Render default and tailored example CVs
+        run: |
+          python3 cv-tailor/scripts/render_cv.py --out build/default/cv.tex
+          python3 cv-tailor/scripts/render_cv.py --selection examples/tailored-backend-engineer.yaml --out build/backend/cv.tex
+
+      - name: Run ATS check on tailored example
+        run: |
+          python3 cv-tailor/scripts/ats_check.py \
+            --jd examples/jd-backend-engineer.txt \
+            --selection examples/tailored-backend-engineer.yaml \
+            --base cv-tailor/data/sample/selections/default.yaml
+
+      - name: Install TeX Live and poppler-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            poppler-utils \
+            latexmk
+
+      - name: Compile and verify 1-page PDFs
+        run: |
+          mkdir -p build/template && cp cv-tailor/assets/template/cv-template.tex build/template/cv-template.tex
+          python3 cv-tailor/scripts/compile_cv.py build/template/cv-template.tex --engine pdflatex --max-pages 1
+          python3 cv-tailor/scripts/compile_cv.py build/default/cv.tex --engine pdflatex --max-pages 1
+          python3 cv-tailor/scripts/compile_cv.py build/backend/cv.tex --engine pdflatex --max-pages 1
+
+      - name: Build public skill package
+        run: python3 package_skill.py
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-sample-pdfs
+          path: |
+            build/default/cv.pdf
+            build/backend/cv.pdf
+
+      - name: Upload public skill ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-tailor-skill-zip
+          path: dist/cv-tailor.zip

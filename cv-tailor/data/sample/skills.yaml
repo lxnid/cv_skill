@@ -1,0 +1,96 @@
+groups:
+  - id: grp-languages
+    name: Languages
+    items:
+      - name: Go
+        aliases: [Golang]
+        level: expert
+      - name: Python
+        aliases: [Python 3, Py]
+        level: expert
+      - name: TypeScript
+        aliases: [TS]
+        level: proficient
+      - name: SQL
+        aliases: [PL/pgSQL]
+        level: expert
+      - name: C++
+        aliases: [CPP]
+        level: intermediate
+      - name: Bash
+        aliases: [Shell]
+        level: proficient
+
+  - id: grp-backend
+    name: Backend & APIs
+    items:
+      - name: gRPC
+        aliases: [Protobuf]
+        level: expert
+      - name: REST APIs
+        aliases: [REST, OpenAPI]
+        level: expert
+      - name: FastAPI
+        level: expert
+      - name: Node.js
+        aliases: [NodeJS, Node]
+        level: proficient
+      - name: GraphQL
+        level: intermediate
+      - name: Microservices
+        aliases: [Distributed Systems]
+        level: expert
+
+  - id: grp-data
+    name: Data & Messaging
+    items:
+      - name: PostgreSQL
+        aliases: [Postgres]
+        level: expert
+      - name: Apache Kafka
+        aliases: [Kafka]
+        level: expert
+      - name: Redis
+        level: proficient
+      - name: ClickHouse
+        level: intermediate
+      - name: SQLite
+        level: proficient
+
+  - id: grp-cloud
+    name: Cloud & DevOps
+    items:
+      - name: Kubernetes
+        aliases: [K8s, Helm]
+        level: expert
+      - name: Docker
+        aliases: [Containers]
+        level: expert
+      - name: AWS
+        aliases: [Amazon Web Services, EKS, RDS, S3]
+        level: expert
+      - name: Terraform
+        aliases: [IaC]
+        level: proficient
+      - name: CI/CD
+        aliases: [GitHub Actions, GitLab CI]
+        level: expert
+      - name: Linux
+        level: proficient
+
+  - id: grp-observability
+    name: Observability & Quality
+    items:
+      - name: OpenTelemetry
+        aliases: [OTel]
+        level: expert
+      - name: Prometheus
+        level: expert
+      - name: Grafana
+        level: proficient
+      - name: Pytest
+        level: expert
+      - name: React
+        level: intermediate
+      - name: Git
+        level: expert

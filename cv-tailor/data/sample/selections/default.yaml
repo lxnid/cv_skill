@@ -1,0 +1,50 @@
+meta:
+  target_role: Software Engineer (Default General CV)
+  company: General
+  page_limit: 1
+  referees: on_request
+
+summary:
+  id: sum-general
+
+sections:
+  - summary
+  - experience
+  - projects
+  - skills
+  - education
+  - achievements
+  - referees
+
+experience:
+  - id: exp-novaledger
+    bullets: [b1, b2, b4]
+  - id: exp-cloudcrest
+    bullets: [b1, b2, b3]
+  - id: exp-vervecommerce
+    bullets: [b1, b2]
+
+projects:
+  - id: prj-traceweaver
+    bullets: [b1]
+  - id: prj-pulseboard
+    bullets: [b1]
+
+skills:
+  - group: Languages
+    items: [Go, Python, TypeScript, SQL]
+  - group: Backend & Cloud
+    items: [PostgreSQL, Apache Kafka, Kubernetes, Docker, AWS, Terraform, CI/CD]
+  - group: Frontend & Observability
+    items: [React, Node.js, OpenTelemetry, Prometheus]
+
+education:
+  - edu-msc
+  - edu-bsc
+
+achievements:
+  - ach-aws-sap
+  - ach-cka
+
+referees:
+  - ref-1

@@ -1,0 +1,119 @@
+% !TEX program = pdflatex
+% ============================================================================
+% LOCKED ATS-FRIENDLY CV TEMPLATE (Single-Column LaTeX)
+% Compatible with pdfLaTeX, XeLaTeX, LuaLaTeX, Tectonic, and Overleaf.
+% This file compiles standalone as-is. Do NOT modify this preamble when
+% tailoring; render_cv.py replaces only the CV:PAPER line's paper option,
+% the CV:PDFMETA line, and the region between CV:BODY:BEGIN and CV:BODY:END.
+% ============================================================================
+
+\documentclass[10pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \ifdefined\pdfgentounicode
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+  \fi
+\else
+  \usepackage{fontspec}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[a4paper,top=0.55in,bottom=0.55in,left=0.6in,right=0.6in]{geometry} % CV:PAPER
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Curriculum Vitae},pdfauthor={Your Name}} % CV:PDFMETA
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\urlstyle{same}
+
+% Single dark accent color for clear visual hierarchy and high print contrast
+\definecolor{cvAccent}{HTML}{1B365D}
+\definecolor{cvMuted}{HTML}{4A5568}
+
+% Standard ATS-friendly section header
+\newcommand{\cvSection}[1]{%
+  \par\vspace{6pt}%
+  {\large\bfseries\color{cvAccent}\MakeUppercase{#1}}%
+  \par\vspace{2pt}%
+  {\color{cvAccent}\hrule height 0.6pt}%
+  \vspace{4pt}%
+}
+
+% Header block rendered inside document body (never in page header/footer)
+\newcommand{\cvHeader}[3]{%
+  \begin{center}%
+    {\LARGE\bfseries\color{cvAccent}#1}\\[2pt]%
+    {\normalsize\color{cvMuted}#2}\\[3pt]%
+    {\small #3}%
+  \end{center}%
+  \vspace{2pt}%
+}
+
+% Experience / Education entry: \cvEntry{Title}{Dates}{Organization}{Location}
+\newcommand{\cvEntry}[4]{%
+  \par\vspace{3pt}%
+  {\textbf{#1}} \hfill {\small\color{cvMuted}#2}\\[-1pt]%
+  {\small\textit{#3}} \hfill {\small\color{cvMuted}#4}\par%
+  \vspace{1pt}%
+}
+
+% Project entry: \cvProject{Name}{Context / Tech}{Date or Link}
+\newcommand{\cvProject}[3]{%
+  \par\vspace{3pt}%
+  {\textbf{#1}}{\if\relax\detokenize{#2}\relax\else\ {\small\color{cvMuted}| #2}\fi} \hfill {\small\color{cvMuted}#3}\par%
+  \vspace{1pt}%
+}
+
+% Bullet list environment
+\newenvironment{cvBullets}{%
+  \begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,parsep=0pt,topsep=1.5pt,partopsep=0pt]%
+}{%
+  \end{itemize}%
+  \vspace{1pt}%
+}
+\newcommand{\cvBullet}[1]{\item\small #1}
+
+% Skill row: \cvSkillRow{Category}{Comma-separated skills}
+\newcommand{\cvSkillRow}[2]{%
+  {\small\textbf{#1:} #2}\\[1.5pt]%
+}
+
+\begin{document}
+% === CV:BODY:BEGIN ===
+\cvHeader{Your Name}{Software Engineer}{City, Country $\cdot$ \href{mailto:you@example.com}{you@example.com} $\cdot$ +1-555-0100 $\cdot$ \href{https://github.com/example}{github.com/example}}
+\cvSection{Summary}
+{\small Concise summary of your engineering background, core technical stack, and measurable impact.\par}
+\cvSection{Experience}
+\cvEntry{Software Engineer}{Jan 2022 -- Present}{Example Corp}{City, Country}
+\begin{cvBullets}
+  \cvBullet{Designed and scaled core backend services, improving throughput and reliability across production workloads.}
+  \cvBullet{Automated CI/CD pipelines and observability dashboards, cutting release cycle time and mean time to recovery.}
+\end{cvBullets}
+\cvSection{Projects}
+\cvProject{Example Project}{Creator -- Python, PostgreSQL}{\href{https://github.com/example/project}{github.com/example/project}}
+\begin{cvBullets}
+  \cvBullet{Built an open-source developer CLI tool with automated test suites and clean documentation.}
+\end{cvBullets}
+\cvSection{Skills}
+\cvSkillRow{Languages}{Python, Go, SQL, TypeScript}
+\cvSkillRow{Infrastructure}{PostgreSQL, Docker, Kubernetes, AWS, CI/CD}
+\cvSection{Education}
+\cvEntry{B.S. in Computer Science}{Sep 2017 -- May 2021}{Example University}{City, Country}
+\cvSection{Achievements \& Certifications}
+\begin{cvBullets}
+  \cvBullet{\textbf{Example Certification} -- Issuing Body (Jun 2023): Validated cloud architecture and security fundamentals.}
+\end{cvBullets}
+\cvSection{References}
+{\small References available upon request.\par}
+% === CV:BODY:END ===
+\end{document}

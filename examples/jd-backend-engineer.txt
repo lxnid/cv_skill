@@ -1,0 +1,23 @@
+Senior Backend Engineer — FinScale Payments (Remote / Seattle)
+
+About the Role
+FinScale Payments is hiring a Senior Backend Engineer to design and scale our core payment clearing and settlement microservices. You will own high-throughput, low-latency APIs and event-driven pipelines handling millions of daily financial transactions.
+
+Responsibilities
+- Design, build, and operate distributed microservices in Go and Python.
+- Architect fault-tolerant event streaming pipelines using Apache Kafka and gRPC.
+- Scale multi-terabyte PostgreSQL databases with zero-downtime schema migrations.
+- Deploy and monitor containerized services on Kubernetes (AWS EKS) using Docker, Terraform, and CI/CD pipelines.
+- Drive reliability through OpenTelemetry distributed tracing, Prometheus SLO alerting, and automated contract testing.
+- Mentor engineers through design reviews and raise operational excellence.
+
+Requirements
+- 5+ years of backend engineering experience building distributed systems.
+- Production fluency in Go and Python, plus strong SQL and PostgreSQL internals knowledge.
+- Hands-on experience with Kafka, gRPC, REST APIs, Redis, and Docker/Kubernetes.
+- Experience with AWS, Terraform, CI/CD automation, and observability (OpenTelemetry, Prometheus).
+- Proven track record reducing latency and maintaining 99.9%+ availability.
+
+Nice to Have
+- Certified Kubernetes Administrator (CKA) or AWS Solutions Architect certification.
+- Open-source contributions in observability, database tooling, or distributed systems.

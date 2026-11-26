@@ -1,0 +1,15 @@
+- id: ref-1
+  name: Jordan Chen
+  title: Staff Engineering Manager
+  organization: NovaLedger Financial
+  email: jordan.chen@example.com
+  phone: "+1-555-0192"
+  relationship: Direct manager (2022--Present)
+
+- id: ref-2
+  name: Priya Nair
+  title: Principal Infrastructure Architect
+  organization: CloudCrest Telemetry
+  email: priya.nair@example.com
+  phone: "+1-555-0167"
+  relationship: Technical lead on platform migration (2019--2022)

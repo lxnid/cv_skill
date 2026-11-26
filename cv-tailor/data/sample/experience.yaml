@@ -1,0 +1,103 @@
+- id: exp-novaledger
+  title: Senior Backend Engineer
+  company: NovaLedger Financial
+  location: Seattle, WA
+  start: "2022-04"
+  end: "present"
+  priority: 1
+  tags: [backend, distributed-systems, go, kafka, postgresql, kubernetes, grpc]
+  bullets:
+    - id: b1
+      tags: [go, kafka, latency, architecture]
+      text: "Re-architected real-time payment settlement pipeline in Go and Kafka, cutting p99 latency from 180ms to 42ms at 14,000 events/s."
+      metric: "p99 180ms -> 42ms; 14,000 events/s"
+    - id: b2
+      tags: [postgresql, database, performance, reliability]
+      text: "Partitioned multi-terabyte PostgreSQL ledger tables and added zero-downtime schema migrations, eliminating 12-minute nightly lock windows."
+      metric: "0s lock downtime vs 12m"
+    - id: b3
+      tags: [grpc, microservices, api]
+      text: "Designed idempotent gRPC and REST ledger APIs serving 45M+ daily transactions with 99.99% availability."
+      metric: "45M+ daily txns; 99.99% availability"
+    - id: b4
+      tags: [kubernetes, observability, prometheus, opentelemetry]
+      text: "Standardized OpenTelemetry tracing and Prometheus SLO alerting across 18 Go microservices on Kubernetes, reducing mean time to recovery by 45%."
+      metric: "MTTR -45%"
+    - id: b5
+      tags: [leadership, mentoring, ci-cd]
+      text: "Mentored 5 mid-level engineers through design reviews and automated Canary rollouts in GitHub Actions, increasing deployment frequency from weekly to daily."
+      metric: "Weekly -> daily deploys"
+
+- id: exp-cloudcrest
+  title: Software Engineer II
+  company: CloudCrest Telemetry
+  location: Portland, OR
+  start: "2019-07"
+  end: "2022-03"
+  priority: 1
+  tags: [python, go, backend, aws, terraform, docker, redis]
+  bullets:
+    - id: b1
+      tags: [python, fastapi, postgresql, api]
+      text: "Built multi-tenant alert ingestion APIs in Python (FastAPI) and PostgreSQL handling 6,500 req/s with automated rate limiting via Redis."
+      metric: "6,500 req/s"
+    - id: b2
+      tags: [aws, terraform, docker, infrastructure]
+      text: "Codified multi-account AWS infrastructure with Terraform and Docker, reducing new environment provisioning time from 3 days to 22 minutes."
+      metric: "3 days -> 22 min"
+    - id: b3
+      tags: [cost, performance, kafka]
+      text: "Implemented Zstandard batch compression and adaptive consumer backpressure in Python workers, cutting cloud egress and compute costs by 31% ($140K/year)."
+      metric: "31% cost reduction ($140K/yr)"
+    - id: b4
+      tags: [ci-cd, testing, reliability]
+      text: "Introduced contract testing and parallel integration suites in CI/CD pipelines, catching 94% of schema regressions before staging."
+      metric: "94% pre-staging catch rate"
+
+- id: exp-vervecommerce
+  title: Full-Stack Software Engineer
+  company: VerveCommerce Labs
+  location: San Francisco, CA
+  start: "2017-08"
+  end: "2019-06"
+  priority: 2
+  tags: [typescript, nodejs, react, postgresql, graphql]
+  bullets:
+    - id: b1
+      tags: [nodejs, typescript, backend, api]
+      text: "Developed Node.js and TypeScript checkout microservices integrating 4 payment gateways for 2,200+ merchant storefronts."
+      metric: "2,200+ storefronts"
+    - id: b2
+      tags: [react, frontend, performance]
+      text: "Optimized React merchant analytics dashboard bundle splitting and GraphQL caching, reducing initial load time by 52%."
+      metric: "52% faster load"
+    - id: b3
+      tags: [postgresql, search, reliability]
+      text: "Implemented full-text catalog search indexing in PostgreSQL, lifting search conversion by 11% across 8M SKU records."
+      metric: "+11% search conversion; 8M SKUs"
+    - id: b4
+      tags: [mentoring, testing]
+      text: "Established end-to-end Cypress test coverage for critical checkout flows, reducing post-release hotfixes by 60%."
+      metric: "-60% hotfixes"
+
+- id: exp-cascade
+  title: Junior Systems Engineer
+  company: Cascade Edge Computing
+  location: Portland, OR
+  start: "2016-06"
+  end: "2017-07"
+  priority: 3
+  tags: [cpp, linux, python, networking]
+  bullets:
+    - id: b1
+      tags: [cpp, linux, performance]
+      text: "Built low-overhead C++ packet telemetry collectors for Linux edge gateways, sustaining 100K packets/s within a 64MB memory budget."
+      metric: "100K pkt/s in 64MB RAM"
+    - id: b2
+      tags: [python, automation]
+      text: "Automated firmware regression diagnostics in Python, shrinking hardware QA cycle times from 8 hours to 90 minutes."
+      metric: "8h -> 90m QA cycle"
+    - id: b3
+      tags: [documentation, linux]
+      text: "Authored systemd deployment hardening playbooks adopted across 300+ field gateway deployments."
+      metric: "300+ gateways"

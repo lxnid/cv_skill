@@ -1,0 +1,31 @@
+name: Alex Morgan
+headline: Senior Software Engineer
+location: Seattle, WA (Open to Remote)
+email: alex.morgan@example.com
+phone: "+1-555-0148"
+paper: a4
+links:
+  - label: GitHub
+    url: https://github.com/alexmorgan-example
+  - label: LinkedIn
+    url: https://linkedin.com/in/alexmorgan-example
+  - label: Website
+    url: https://alexmorgan.example.com
+summaries:
+  - id: sum-general
+    tags: [software-engineering, fullstack, backend, cloud]
+    text: >-
+      Software Engineer with 8+ years of experience building reliable backend services,
+      cloud infrastructure, and developer tools in Go, Python, and TypeScript. Proven track
+      record improving system throughput, latency, and release velocity across fintech and SaaS teams.
+  - id: sum-backend
+    tags: [backend, distributed-systems, go, python, kafka, postgresql, kubernetes]
+    text: >-
+      Senior Backend Engineer with 8+ years designing high-throughput microservices,
+      event-driven pipelines, and resilient PostgreSQL data layers in Go and Python.
+      Experienced operating production Kubernetes clusters, gRPC APIs, and observability stacks.
+  - id: sum-platform
+    tags: [platform, devops, kubernetes, terraform, ci-cd, observability]
+    text: >-
+      Platform & Infrastructure Engineer focused on Kubernetes reliability, Terraform
+      automation, and zero-downtime CI/CD delivery for multi-region cloud workloads.

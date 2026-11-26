@@ -1,0 +1,19 @@
+- id: edu-msc
+  degree: M.S. in Computer Science (Distributed Systems)
+  institution: Cascadia Institute of Technology
+  location: Seattle, WA
+  start: "2020-09"
+  end: "2022-06"
+  grade: "GPA: 3.92/4.0 (Part-Time)"
+  details:
+    - "Thesis: Deterministic Replay for Geo-Replicated Event Logs."
+
+- id: edu-bsc
+  degree: B.S. in Computer Science
+  institution: Pacific Northwest University
+  location: Portland, OR
+  start: "2012-09"
+  end: "2016-05"
+  grade: "GPA: 3.78/4.0, Cum Laude"
+  details:
+    - "Coursework: Operating Systems, Database Internals, Compilers, Computer Networks."

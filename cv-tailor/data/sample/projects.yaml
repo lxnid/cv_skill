@@ -1,0 +1,83 @@
+- id: prj-traceweaver
+  name: TraceWeaver
+  role: Creator & Maintainer
+  url: https://github.com/alexmorgan-example/traceweaver
+  start: "2023-02"
+  end: "present"
+  tech: [Go, OpenTelemetry, gRPC, Docker]
+  tags: [observability, go, grpc, open-source, backend]
+  bullets:
+    - id: b1
+      tags: [go, grpc, performance]
+      text: "Built an OpenTelemetry tail-sampling proxy in Go over gRPC processing 25,000 spans/s per node with <12MB RSS overhead."
+    - id: b2
+      tags: [docker, ci-cd, open-source]
+      text: "Published multi-arch Docker images and Helm charts with automated Go benchmark regressions in GitHub Actions (1,400+ GitHub stars)."
+
+- id: prj-pgmigrate-guard
+  name: PgMigrateGuard
+  role: Author
+  url: https://github.com/alexmorgan-example/pgmigrate-guard
+  start: "2022-09"
+  end: "2024-05"
+  tech: [Python, PostgreSQL, SQL]
+  tags: [postgresql, python, database, ci-cd]
+  bullets:
+    - id: b1
+      tags: [python, postgresql, ci-cd]
+      text: "Created a Python CLI linter that parses PostgreSQL DDL migrations to flag lock-heavy ALTER TABLE patterns in CI."
+    - id: b2
+      tags: [testing, reliability]
+      text: "Packaged 40+ rule checks with exit-code policies adopted by 12 engineering teams to prevent production table locks."
+
+- id: prj-kubedrift
+  name: KubeDrift
+  role: Co-Maintainer
+  url: https://github.com/alexmorgan-example/kubedrift
+  start: "2021-04"
+  end: "2022-11"
+  tech: [Go, Kubernetes, Terraform]
+  tags: [kubernetes, terraform, go, platform]
+  bullets:
+    - id: b1
+      tags: [kubernetes, terraform, go]
+      text: "Developed a Go controller comparing live Kubernetes RBAC and Ingress state against Terraform state files to alert on configuration drift."
+
+- id: prj-streammock
+  name: StreamMock
+  role: Creator
+  url: https://github.com/alexmorgan-example/streammock
+  start: "2020-06"
+  end: "2021-08"
+  tech: [Python, Kafka, Docker]
+  tags: [kafka, python, testing]
+  bullets:
+    - id: b1
+      tags: [kafka, python, testing]
+      text: "Built deterministic Kafka topic replay and fault-injection fixtures for local pytest integration testing."
+
+- id: prj-pulseboard
+  name: PulseBoard
+  role: Creator
+  url: https://github.com/alexmorgan-example/pulseboard
+  start: "2019-01"
+  end: "2020-02"
+  tech: [TypeScript, Node.js, React, PostgreSQL]
+  tags: [fullstack, typescript, nodejs, react]
+  bullets:
+    - id: b1
+      tags: [typescript, nodejs, react]
+      text: "Designed a real-time incident timeline web app using Node.js WebSockets, React, and PostgreSQL row-level security."
+
+- id: prj-packetpeek
+  name: PacketPeek
+  role: Author
+  url: https://github.com/alexmorgan-example/packetpeek
+  start: "2017-01"
+  end: "2018-04"
+  tech: [C++, Linux, CMake]
+  tags: [cpp, linux, networking]
+  bullets:
+    - id: b1
+      tags: [cpp, linux]
+      text: "Wrote a zero-copy C++ pcap flow summarizer capturing TCP retransmission anomalies on Linux hosts."

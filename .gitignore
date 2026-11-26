@@ -1,0 +1,24 @@
+# Local environment & private career data
+.env
+private/
+cv-tailor/data/private/*
+!cv-tailor/data/private/.gitkeep
+
+# Packaging & build outputs
+dist/
+build/
+
+# LaTeX intermediates and generated PDFs
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.pdf
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store

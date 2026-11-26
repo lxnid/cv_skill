@@ -1,0 +1,59 @@
+meta:
+  target_role: Senior Backend Engineer
+  company: FinScale Payments
+  page_limit: 1
+  referees: on_request
+
+headline: Senior Backend & Distributed Systems Engineer
+
+summary:
+  id: sum-backend
+
+sections:
+  - summary
+  - experience
+  - projects
+  - skills
+  - education
+  - achievements
+  - referees
+
+experience:
+  - id: exp-novaledger
+    bullets:
+      - b1
+      - b2
+      - b3
+      - from: b4
+        text: "Standardized OpenTelemetry distributed tracing and Prometheus SLO alerting across 18 Go microservices on Kubernetes, reducing MTTR by 45%."
+      - b5
+  - id: exp-cloudcrest
+    bullets:
+      - b1
+      - b2
+      - b3
+
+projects:
+  - id: prj-traceweaver
+    bullets: [b1]
+  - id: prj-pgmigrate-guard
+    bullets: [b1]
+
+skills:
+  - group: Languages & APIs
+    items: [Go, Python, SQL, gRPC, REST APIs, Microservices]
+  - group: Data & Messaging
+    items: [PostgreSQL, Apache Kafka, Redis]
+  - group: Cloud, DevOps & Observability
+    items: [Kubernetes, Docker, AWS, Terraform, CI/CD, OpenTelemetry, Prometheus]
+
+education:
+  - edu-msc
+  - edu-bsc
+
+achievements:
+  - ach-aws-sap
+  - ach-cka
+
+referees:
+  - ref-1
