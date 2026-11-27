@@ -368,8 +368,12 @@ def format_date(value: str) -> str:
 
 
 def format_date_range(start: str, end: str) -> str:
-    """Format a start/end date pair with a LaTeX en-dash."""
-    return f"{format_date(start)} -- {format_date(end)}"
+    """Format a start/end date pair with a LaTeX en-dash, collapsing identical dates."""
+    s_fmt = format_date(start)
+    e_fmt = format_date(end)
+    if s_fmt == e_fmt:
+        return s_fmt
+    return f"{s_fmt} -- {e_fmt}"
 
 
 def build_skill_lookup(skills_data: Dict[str, Any]) -> Dict[str, str]:

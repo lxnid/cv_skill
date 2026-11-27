@@ -87,22 +87,25 @@ def render_cv_tex(
     name = profile["name"]
     headline = selection.get("headline") or profile.get("headline", "")
 
-    contact_parts: List[str] = []
+    primary_parts: List[str] = []
     if profile.get("location"):
-        contact_parts.append(cvlib.latex_escape(profile["location"]))
+        primary_parts.append(cvlib.latex_escape(profile["location"]))
     if profile.get("email"):
         email_raw = profile["email"].strip()
         email_esc = cvlib.latex_escape(email_raw)
-        contact_parts.append(f"\\href{{mailto:{cvlib.latex_escape_url(email_raw)}}}{{{email_esc}}}")
+        primary_parts.append(f"\\href{{mailto:{cvlib.latex_escape_url(email_raw)}}}{{{email_esc}}}")
     if profile.get("phone"):
-        contact_parts.append(cvlib.latex_escape(profile["phone"]))
+        primary_parts.append(cvlib.latex_escape(profile["phone"]))
+
+    link_parts: List[str] = []
     for link in profile.get("links") or []:
         url = str(link.get("url", "")).strip()
         if url:
             disp = cvlib.latex_escape(_short_display_url(url))
-            contact_parts.append(f"\\href{{{cvlib.latex_escape_url(url)}}}{{{disp}}}")
+            link_parts.append(f"\\href{{{cvlib.latex_escape_url(url)}}}{{{disp}}}")
 
-    contact_line = " $\\cdot$ ".join(contact_parts)
+    contact_lines = [line for line in (" | ".join(primary_parts), " | ".join(link_parts)) if line]
+    contact_line = "\\\\ ".join(contact_lines)
     body_lines: List[str] = [
         f"\\cvHeader{{{cvlib.latex_escape(name)}}}{{{cvlib.latex_escape(headline)}}}{{{contact_line}}}"
     ]
@@ -163,18 +166,26 @@ def render_cv_tex(
                     raise ValueError(f"Unknown project id '{pid}'")
                 proj = proj_by_id[pid]
                 tech_list = ", ".join(proj.get("tech") or [])
-                context_parts = [p for p in (proj.get("role", ""), tech_list) if p]
-                context_str = " -- ".join(context_parts)
-                right_part = ""
+                meta_parts: List[str] = []
+                if tech_list:
+                    meta_parts.append(cvlib.latex_escape(tech_list))
                 if proj.get("url"):
                     url = str(proj["url"]).strip()
-                    right_part = f"\\href{{{cvlib.latex_escape_url(url)}}}{{{cvlib.latex_escape(_short_display_url(url))}}}"
-                elif proj.get("start") and proj.get("end"):
-                    right_part = cvlib.latex_escape(cvlib.format_date_range(proj["start"], proj["end"]))
+                    meta_parts.append(
+                        f"\\href{{{cvlib.latex_escape_url(url)}}}{{{cvlib.latex_escape(_short_display_url(url))}}}"
+                    )
+                meta_str = " | ".join(meta_parts)
+
+                date_str = ""
+                if proj.get("start") and proj.get("end"):
+                    date_str = cvlib.format_date_range(proj["start"], proj["end"])
+                elif proj.get("start"):
+                    date_str = cvlib.format_date(proj["start"])
+
                 body_lines.append(
                     f"\\cvProject{{{cvlib.latex_escape(proj['name'])}}}"
-                    f"{{{cvlib.latex_escape(context_str)}}}"
-                    f"{{{right_part}}}"
+                    f"{{{meta_str}}}"
+                    f"{{{cvlib.latex_escape(date_str)}}}"
                 )
                 bullets = _resolve_bullets(proj_sel.get("bullets") or [], proj["bullets"], f"projects[{pid}]")
                 if bullets:
@@ -215,21 +226,24 @@ def render_cv_tex(
                     raise ValueError(f"Unknown education id '{eid}'")
                 edu = edu_by_id[eid]
                 dates = cvlib.format_date_range(edu["start"], edu["end"])
-                org_line = edu["institution"]
-                if edu.get("grade"):
-                    org_line = f"{org_line} ({edu['grade']})"
                 body_lines.append(
                     f"\\cvEntry{{{cvlib.latex_escape(edu['degree'])}}}"
                     f"{{{cvlib.latex_escape(dates)}}}"
-                    f"{{{cvlib.latex_escape(org_line)}}}"
+                    f"{{{cvlib.latex_escape(edu['institution'])}}}"
                     f"{{{cvlib.latex_escape(edu.get('location', ''))}}}"
                 )
-                details = edu.get("details") or []
-                if details:
-                    body_lines.append("\\begin{cvBullets}")
-                    for d in details:
-                        body_lines.append(f"  \\cvBullet{{{cvlib.latex_escape(d)}}}")
-                    body_lines.append("\\end{cvBullets}")
+                details = [str(d).strip() for d in (edu.get("details") or []) if str(d).strip()]
+                grade = str(edu.get("grade") or "").strip()
+                if grade and details:
+                    first_line = f"{grade} | {details[0]}"
+                    body_lines.append(f"\\cvSubline{{{cvlib.latex_escape(first_line)}}}")
+                    for extra in details[1:]:
+                        body_lines.append(f"\\cvSubline{{{cvlib.latex_escape(extra)}}}")
+                elif grade:
+                    body_lines.append(f"\\cvSubline{{{cvlib.latex_escape(grade)}}}")
+                else:
+                    for extra in details:
+                        body_lines.append(f"\\cvSubline{{{cvlib.latex_escape(extra)}}}")
 
         elif section == "achievements" and selection.get("achievements"):
             body_lines.append("\\cvSection{Achievements \\& Certifications}")

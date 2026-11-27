@@ -61,7 +61,7 @@ jobs:
             lmodern \
             poppler-utils \
             latexmk
-          kpsewhich lmodern.sty titlesec.sty enumitem.sty geometry.sty hyperref.sty xcolor.sty iftex.sty glyphtounicode.tex
+          kpsewhich helvet.sty lmodern.sty titlesec.sty enumitem.sty geometry.sty hyperref.sty xcolor.sty iftex.sty glyphtounicode.tex
 
       - name: Compile and verify 1-page PDFs
         run: |

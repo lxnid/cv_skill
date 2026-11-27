@@ -4,9 +4,9 @@
 
 ## 1. Locked Template (`assets/template/cv-template.tex`)
 
-`cv-template.tex` uses a locked preamble compatible with **both** `pdflatex` (pdfTeX) and Unicode engines (`xelatex`, `lualatex`, `tectonic`) via `\usepackage{iftex}`:
-- Under pdfTeX: loads `fontenc[T1]`, `inputenc[utf8]`, `lmodern`, and `\input{glyphtounicode}\pdfgentounicode=1` for clean ATS text extraction.
-- Under XeTeX / LuaTeX / Tectonic: loads `fontspec` + `lmodern` (Unicode text extraction is native).
+`cv-template.tex` uses a locked, ATS-friendly **sans-serif** preamble compatible with **both** `pdflatex` (pdfTeX) and Unicode engines (`xelatex`, `lualatex`, `tectonic`) via `\usepackage{iftex}`:
+- Under pdfTeX: loads `fontenc[T1]`, `inputenc[utf8]`, `helvet` (`scaled=0.92`, `\renewcommand{\familydefault}{\sfdefault}`), and `\input{glyphtounicode}\pdfgentounicode=1` for clean ATS text extraction.
+- Under XeTeX / LuaTeX / Tectonic: loads `fontspec` with `TeX Gyre Heros` (`texgyreheros`, `Scale = 0.92`), matching Helvetica metrics with native Unicode text extraction.
 
 ### Template Markers
 `cv-template.tex` is a valid standalone LaTeX document (you can upload and compile it directly in Overleaf using `pdfLaTeX` or `XeLaTeX`, or locally with `pdflatex` / `tectonic`). Instead of unescaped `%`-prefixed tokens—which LaTeX parses as comments if compiled directly—the renderer updates three comment-marked regions:
@@ -17,10 +17,11 @@
 Never use `%` inside template placeholder tokens (LaTeX treats `%` as end-of-line comments).
 
 ### Template Macros
-- `\cvHeader{Name}{Headline}{ContactLine}`
-- `\cvSection{Section Title}`
-- `\cvEntry{Role or Degree}{Date Range}{Organization}{Location}`
-- `\cvProject{Project Name}{Tech or Role}{Date or Link}`
+- `\cvHeader{Name}{Headline}{ContactBlock}` (supports `\\` to split contact info and links cleanly onto 2 lines)
+- `\cvSection{Section Title}` (orphan-protected via `titlesec`)
+- `\cvEntry{Role or Degree}{Date Range}{Organization}{Location}` (compact 1-line header)
+- `\cvSubline{Text}` (muted detail/grade subline, e.g. under Education)
+- `\cvProject{Project Name}{Tech Stack | URL}{Date Range}` (2-line header with right-aligned date and tech/link line below)
 - `\begin{cvBullets} ... \end{cvBullets}` with `\cvBullet{Text}`
 - `\cvSkillRow{Category}{Comma-separated skills}`
 
