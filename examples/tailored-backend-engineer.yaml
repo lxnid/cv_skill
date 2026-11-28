@@ -2,7 +2,7 @@ meta:
   target_role: Senior Backend Engineer
   company: FinScale Payments
   page_limit: 1
-  referees: on_request
+  referees: omit
 
 headline: Senior Backend & Distributed Systems Engineer
 
@@ -16,7 +16,6 @@ sections:
   - skills
   - education
   - achievements
-  - referees
 
 experience:
   - id: exp-novaledger
@@ -54,6 +53,3 @@ education:
 achievements:
   - ach-aws-sap
   - ach-cka
-
-referees:
-  - ref-1

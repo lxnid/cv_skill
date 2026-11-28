@@ -24,7 +24,6 @@ DEFAULT_SECTIONS = [
     "skills",
     "education",
     "achievements",
-    "referees",
 ]
 
 
@@ -260,7 +259,7 @@ def render_cv_tex(
             body_lines.append("\\end{cvBullets}")
 
         elif section == "referees":
-            ref_mode = str(meta.get("referees", "on_request")).lower()
+            ref_mode = str(meta.get("referees", "omit")).lower()
             if ref_mode == "omit":
                 continue
             body_lines.append("\\cvSection{References}")

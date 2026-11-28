@@ -111,9 +111,9 @@ class TestLibraryAndRendering(unittest.TestCase):
             r"\cvSection{Skills}",
             r"\cvSection{Education}",
             r"\cvSection{Achievements \& Certifications}",
-            r"\cvSection{References}",
         ):
             self.assertIn(heading, tex)
+        self.assertNotIn(r"\cvSection{References}", tex)
 
         body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
         # Ensure no unescaped '&' or '%' appears in the document body (ignoring CV:BODY marker comments)
@@ -139,6 +139,30 @@ class TestLibraryAndRendering(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             render_cv.render_cv_tex(self.lib, self.default_sel, template_text=broken)
+
+    def test_referees_modes(self) -> None:
+        # Default / omitted meta.referees should omit References even if listed in sections
+        omit_sel = copy.deepcopy(self.default_sel)
+        omit_sel["meta"].pop("referees", None)
+        omit_sel["sections"] = omit_sel["sections"] + ["referees"]
+        tex_default = render_cv.render_cv_tex(self.lib, omit_sel)
+        self.assertNotIn(r"\cvSection{References}", tex_default)
+
+        # Explicit include renders named referee details
+        inc_sel = copy.deepcopy(self.default_sel)
+        inc_sel["meta"]["referees"] = "include"
+        inc_sel["sections"] = inc_sel["sections"] + ["referees"]
+        inc_sel["referees"] = ["ref-1"]
+        tex_inc = render_cv.render_cv_tex(self.lib, inc_sel)
+        self.assertIn(r"\cvSection{References}", tex_inc)
+        self.assertIn("Jordan Chen", tex_inc)
+
+        # Explicit on_request renders standard line
+        req_sel = copy.deepcopy(self.default_sel)
+        req_sel["meta"]["referees"] = "on_request"
+        req_sel["sections"] = req_sel["sections"] + ["referees"]
+        tex_req = render_cv.render_cv_tex(self.lib, req_sel)
+        self.assertIn("References available upon request.", tex_req)
 
     def test_unknown_skill_raises(self) -> None:
         bad_sel = copy.deepcopy(self.default_sel)

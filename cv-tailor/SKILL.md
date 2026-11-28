@@ -54,7 +54,9 @@ Compare extracted must-haves against the YAML career library.
 ### 5. Build Tailored Selection YAML
 Write `build/<company-role>/selection.yaml` following [references/library-schema.md](references/library-schema.md) and [references/ats-guidelines.md](references/ats-guidelines.md):
 - Set `meta.page_limit`: `1` by default (`2` only for >8–10 years of dense relevant experience).
-- Set `meta.referees`: `on_request` by default (use `include` only if explicitly requested).
+- Set `meta.referees: omit` by default and omit `referees` from `sections` (never render an empty or `"References available upon request."` section unless the user explicitly asks for `include` or `on_request`).
+- **Always include all entries from `education.yaml`** (e.g., both university degree and secondary qualifications such as G.C.E. A-Levels / IAL) unless the user explicitly asks to drop one. Never drop education entries to save space—trim secondary projects, older bullets, or achievements instead.
+- Only include roles from `experience.yaml` under Experience; never promote entries from `projects.yaml` into Experience.
 - Cherry-pick roles, projects, and bullets by JD relevance, recency, and `priority`.
 - When reframing a bullet for JD alignment, use `{from: <bullet_id>, text: "..."}` and preserve every underlying fact, number, and scope.
 - Include only skills that exist (by `name` or `aliases`) in `skills.yaml` (`render_cv.py` enforces this).

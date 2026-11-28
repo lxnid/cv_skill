@@ -126,7 +126,7 @@ meta:
   target_role: Senior Backend Engineer
   company: ExampleCorp
   page_limit: 1
-  referees: on_request   # on_request | include | omit
+  referees: omit         # omit (default) | include | on_request
 
 headline: Senior Backend & Distributed Systems Engineer  # optional override
 summary:
@@ -139,7 +139,7 @@ sections:
   - skills
   - education
   - achievements
-  - referees
+  # - referees           # optional; rendered only if meta.referees != omit
 
 experience:
   - id: exp-novaledger

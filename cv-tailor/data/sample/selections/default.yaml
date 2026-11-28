@@ -2,7 +2,7 @@ meta:
   target_role: Software Engineer (Default General CV)
   company: General
   page_limit: 1
-  referees: on_request
+  referees: omit
 
 summary:
   id: sum-general
@@ -14,7 +14,6 @@ sections:
   - skills
   - education
   - achievements
-  - referees
 
 experience:
   - id: exp-novaledger
@@ -45,6 +44,3 @@ education:
 achievements:
   - ach-aws-sap
   - ach-cka
-
-referees:
-  - ref-1

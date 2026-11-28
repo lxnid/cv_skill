@@ -22,6 +22,7 @@ Rank library items from `experience.yaml`, `projects.yaml`, `skills.yaml`, `achi
    - Pick the summary in `profile.yaml` whose `tags` best match the JD, or write a truthful `{text, based_on}` summary tailored to the target role without claiming unverified years or domains.
    - Optionally set a truthful `headline` override aligning with the role focus (e.g., `Senior Backend & Distributed Systems Engineer`).
 2. **Experience Selection:**
+   - Only include roles recorded in `experience.yaml`; never promote side/client entries from `projects.yaml` into Experience.
    - Include recent relevant roles with 3–5 bullets; compress older or less relevant roles to 1–2 bullets; omit irrelevant early roles when fitting 1 page.
    - Score each bullet by: `(JD keyword/skill overlap) + (priority weight) + (quantified impact)`.
 3. **Projects Selection:**
@@ -30,8 +31,10 @@ Rank library items from `experience.yaml`, `projects.yaml`, `skills.yaml`, `achi
    - Group skills logically for the target role (e.g., `Languages`, `Backend & APIs`, `Data & Messaging`, `Cloud & DevOps`).
    - Put the strongest JD-matching skills first within each group.
    - Only list skills present (by `name` or `aliases`) in `skills.yaml`.
-5. **Achievements & Education:**
-   - Include relevant certifications (e.g., AWS, CKA) and measurable honors; omit unrelated items when tight on 1 page.
+5. **Education & Achievements:**
+   - **Always include all entries from `education.yaml`** (such as university degrees and G.C.E. A-Levels / IAL) unless the user explicitly asks to omit one; trim projects, achievements, or secondary bullets first when fitting 1 page.
+   - Include relevant certifications (e.g., AWS, CKA) and measurable honors; omit unrelated achievements when tight on 1 page.
+   - Keep `meta.referees: omit` by default (omit the `References` section unless named referees are explicitly requested).
 
 ---
 

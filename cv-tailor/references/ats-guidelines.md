@@ -21,14 +21,14 @@ Every rendered CV must satisfy these layout, parsing, and content standards.
 ---
 
 ## 2. Ordering, Dates & Formatting
-- **Reverse-chronological order:** List Experience and Education from most recent to oldest.
+- **Reverse-chronological order:** List Experience and Education from most recent to oldest. Include all entries from `education.yaml` (including secondary qualifications like G.C.E. A-Levels / IAL for students and early-career candidates) unless explicitly instructed otherwise.
 - **Consistent date format:** Format `YYYY-MM` dates uniformly as `MMM YYYY` (e.g., `Mar 2021 -- Present`, `Jun 2019 -- Feb 2021`), right-aligned cleanly on the entry header line.
 - **Page budget:**
   - **1 page** default for most candidates (<8–10 years relevant experience).
   - **2 pages** maximum for senior/staff/academic profiles with dense relevant history.
   - Never use 1.1 pages (a few dangling lines on page 2); tighten content to fit cleanly.
 - **Default personal metadata omissions:** Unless the user or regional requirement explicitly requests them, omit photos, date of birth, marital status, nationality/ID numbers, and full street address (city + country/remote preference is enough).
-- **Referees / References:** Default to `meta.referees: on_request` (`References available upon request.`) to protect third-party PII unless the job posting explicitly requires named referees (`include`).
+- **Referees / References:** Default to `meta.referees: omit` and omit the `References` section completely—modern ATS CVs do not include `"References available upon request."` unless explicitly requested. Use `include` only when a job posting specifically asks for named referees.
 
 ---
 
